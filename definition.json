@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "id": "scales",
-  "name": "Scales",
+  "id": "scalesplus",
+  "name": "Scales Plus",
   "press": "page",
   "parameters": [
     {
@@ -10,7 +10,20 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"]
+        "labels": [
+          "C",
+          "Db",
+          "D",
+          "Eb",
+          "E",
+          "F",
+          "Gb",
+          "G",
+          "Ab",
+          "A",
+          "Bb",
+          "B"
+        ]
       },
       "display": "enum"
     },
@@ -20,17 +33,38 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["maj", "min", "dor", "phr", "lyd", "mix", "loc", "hmin", "mmin", "pent", "mpent", "blues"]
+        "labels": [
+          "maj",
+          "min",
+          "dor",
+          "phr",
+          "lyd",
+          "mix",
+          "loc",
+          "hmin",
+          "mmin",
+          "pent",
+          "mpent",
+          "blues"
+        ]
       },
       "display": "enum"
     },
     {
-      "id": "fit",
-      "label": "Fit",
+      "id": "mode",
+      "label": "Mode",
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["near", "down", "up", "mute", "white"]
+        "labels": [
+          "scale",
+          "maj",
+          "min",
+          "dim",
+          "aug",
+          "sus2",
+          "sus4"
+        ]
       },
       "display": "enum"
     },
@@ -40,17 +74,39 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["off", "3rd", "triad", "7th"]
+        "labels": [
+          "off",
+          "3rd",
+          "triad",
+          "7th",
+          "6th",
+          "maj7",
+          "9th",
+          "add9",
+          "11th",
+          "13th"
+        ]
       },
       "display": "enum"
     },
     {
       "id": "arp",
-      "label": "Arp",
+      "label": "Rate",
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["off", "4th", "4th T", "8th", "8th T", "16th", "16th T", "32nd", "32nd T", "64th"]
+        "labels": [
+          "off",
+          "4th",
+          "4th T",
+          "8th",
+          "8th T",
+          "16th",
+          "16th T",
+          "32nd",
+          "32nd T",
+          "64th"
+        ]
       },
       "display": "enum"
     },
@@ -60,17 +116,28 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["up", "down", "up down", "up down repeat", "random", "order"]
+        "labels": [
+          "up",
+          "down",
+          "up down",
+          "up down repeat",
+          "random",
+          "order"
+        ]
       },
       "display": "enum"
     },
     {
       "id": "len",
-      "label": "Len",
+      "label": "Length",
       "default": 0.5,
       "mapping": {
         "kind": "enum",
-        "labels": ["staccato", "normal", "legato"]
+        "labels": [
+          "staccato",
+          "normal",
+          "legato"
+        ]
       },
       "display": "enum"
     },
@@ -80,11 +147,73 @@
       "default": 0,
       "mapping": {
         "kind": "enum",
-        "labels": ["1 oct", "2 oct", "3 oct", "4 oct"]
+        "labels": [
+          "1 oct",
+          "2 oct",
+          "3 oct",
+          "4 oct"
+        ]
+      },
+      "display": "enum"
+    }
+  ],
+  "shift": [
+    {
+      "id": "unusedblue",
+      "label": "Unused1",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "off",
+          "on"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "unusedochre",
+      "label": "Unused2",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "off",
+          "on"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "fit",
+      "label": "Fit",
+      "default": 1,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "near",
+          "down",
+          "up",
+          "mute",
+          "white"
+        ]
       },
       "display": "enum"
     }
   ],
   "presets": {},
-  "resources": {}
+  "resources": {
+    "controlUpdates": 1,
+    "lifecycle": 1,
+    "projectState": 1,
+    "display": {
+      "stateBytes": 4,
+      "stateAlignment": 4,
+      "paths": 0,
+      "points": 0,
+      "nodes": 25,
+      "texts": 32,
+      "palette": 6
+    }
+  }
 }
