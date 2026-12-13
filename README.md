@@ -4,6 +4,14 @@ A scale quantizer, chord generator and tempo-synchronized arpeggiator for the Te
 
 **Current version: v4.** The v4 combined firmware has been tested on an OP-XY. Scales Plus uses its own machine ID (`scalesplus`) and can coexist with the original Scales (`scales`).
 
+## Download
+
+**[Scales Plus v4 — Latest release](https://github.com/iofthebehodler/scales-plus-open-xy/releases/tag/v4)** | [Download source ZIP](https://github.com/iofthebehodler/scales-plus-open-xy/archive/refs/tags/v4.zip)
+
+![Scales Plus main page](docs/images/scales-plus-main-page.png)
+
+*Scales Plus v4 — Open-XY SDK preview.*
+
 ## User manual
 
 ### Quick start
