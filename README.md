@@ -15,6 +15,20 @@ Settings persist per track/project through the SDK projectState interface. Old v
 
 The v5 renderer uses eight dynamic menu texts and 192 static note-label vector nodes, preserving contrast without using unsupported player glyph-atlas resources.
 
+## Screenshots and manual
+
+**[Read the complete user manual](MANUAL.md)** · [Download v5 source release](https://github.com/iofthebehodler/scales-plus-open-xy/releases/tag/v5)
+
+| SCALE — WHITE | SCALE — MUTE |
+|---|---|
+| ![WHITE mode](docs/images/scale-white.svg) | ![MUTE mode](docs/images/scale-mute.svg) |
+
+**CHORD — extended voicing**
+
+![CHORD mode](docs/images/chord.svg)
+
+*Source-rendered interface previews from v5 artwork and display rules, not hardware photographs; menu typography may differ on device.*
+
 ## Chord controls
 
 CHORD offers 3RD, TRIAD, 7TH, 6TH, MAJ7, 9TH, ADD9, 11TH and 13TH. QUALITY offers MAJ, MIN, DIM, AUG, SUS2 and SUS4. VOICE offers ROOT, INV1–INV3, OPEN, OPEN1, OPEN2, LOW, BASS, BASS1, BASS2, WIDE, DBL, DROP2 and DROP3, skipping duplicate or unavailable arrangements. In CHORD mode the root is the played pitch, independently of the scale setting. Adjust chord parameters while holding a trigger to hear the new chord. Press an already sounding chord tone on the physical keyboard for silent fingering feedback.
