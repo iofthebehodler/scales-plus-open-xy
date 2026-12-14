@@ -1,166 +1,11 @@
 {
   "schema": 1,
   "id": "scalesplus",
-  "name": "Scales Plus",
-  "press": "page",
+  "name": "SCALES PLUS",
   "parameters": [
     {
       "id": "key",
       "label": "Key",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "C",
-          "Db",
-          "D",
-          "Eb",
-          "E",
-          "F",
-          "Gb",
-          "G",
-          "Ab",
-          "A",
-          "Bb",
-          "B"
-        ]
-      },
-      "display": "enum"
-    },
-    {
-      "id": "scale",
-      "label": "Scale",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "maj",
-          "min",
-          "dor",
-          "phr",
-          "lyd",
-          "mix",
-          "loc",
-          "hmin",
-          "mmin",
-          "pent",
-          "mpent",
-          "blues"
-        ]
-      },
-      "display": "enum"
-    },
-    {
-      "id": "mode",
-      "label": "Mode",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "scale",
-          "maj",
-          "min",
-          "dim",
-          "aug",
-          "sus2",
-          "sus4"
-        ]
-      },
-      "display": "enum"
-    },
-    {
-      "id": "chord",
-      "label": "Chord",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "off",
-          "3rd",
-          "triad",
-          "7th",
-          "6th",
-          "maj7",
-          "9th",
-          "add9",
-          "11th",
-          "13th"
-        ]
-      },
-      "display": "enum"
-    },
-    {
-      "id": "arp",
-      "label": "Rate",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "off",
-          "4th",
-          "4th T",
-          "8th",
-          "8th T",
-          "16th",
-          "16th T",
-          "32nd",
-          "32nd T",
-          "64th"
-        ]
-      },
-      "display": "enum"
-    },
-    {
-      "id": "dir",
-      "label": "Dir",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "up",
-          "down",
-          "up down",
-          "up down repeat",
-          "random",
-          "order"
-        ]
-      },
-      "display": "enum"
-    },
-    {
-      "id": "len",
-      "label": "Length",
-      "default": 0.5,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "staccato",
-          "normal",
-          "legato"
-        ]
-      },
-      "display": "enum"
-    },
-    {
-      "id": "range",
-      "label": "Range",
-      "default": 0,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "1 oct",
-          "2 oct",
-          "3 oct",
-          "4 oct"
-        ]
-      },
-      "display": "enum"
-    }
-  ],
-  "shift": [
-    {
-      "id": "unusedblue",
-      "label": "Unused1",
       "default": 0,
       "mapping": {
         "kind": "enum",
@@ -172,8 +17,8 @@
       "display": "enum"
     },
     {
-      "id": "unusedochre",
-      "label": "Unused2",
+      "id": "scale",
+      "label": "Scale",
       "default": 0,
       "mapping": {
         "kind": "enum",
@@ -187,15 +32,25 @@
     {
       "id": "fit",
       "label": "Fit",
-      "default": 1,
+      "default": 0,
       "mapping": {
         "kind": "enum",
         "labels": [
-          "near",
-          "down",
-          "up",
-          "mute",
-          "white"
+          "off",
+          "on"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "play",
+      "label": "Play",
+      "default": 0,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "off",
+          "on"
         ]
       },
       "display": "enum"
@@ -211,9 +66,11 @@
       "stateAlignment": 4,
       "paths": 0,
       "points": 0,
-      "nodes": 25,
-      "texts": 32,
+      "nodes": 222,
+      "texts": 8,
       "palette": 6
-    }
+    },
+    "encoderTurns": 1,
+    "noteSource": 1
   }
 }
