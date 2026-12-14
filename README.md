@@ -44,6 +44,10 @@ python3 sdk.py build --machine /path/to/scales_xy_v5 --stock-os /path/to/os.ldr 
 
 Keep the known-good firmware and a stock OS backup. Test in isolation before adding to a combined firmware. `python3 artwork.py` regenerates the panel from the included v44 polygon geometry.
 
+### Combined firmware compatibility
+
+The local SCALES+ v5 palette-fix build was successfully tested on hardware with CHORDI v27 and the previously selected community collection on OP-XY OS 1.2.1, using the locally merged SDK 1.46 and expanded memory. CHORDI v27 changes its own Shift-menu voicing labels; it does not change SCALES+ source or its voicing menu. Reuse the known-good collection and machine layout, and ensure the SDK supports CHORDI's declared extended player text budget. Expanded memory is experimental and reduces the stock application heap; successful device testing does not establish stability under every workload.
+
 ## Desktop smoke tests
 
 ```sh
