@@ -24,9 +24,19 @@ letters=[
 for i in range(24):
  for j,d in enumerate(letters):
   out.append(f'<path id="scalesplus_node_{30+i*8+j}" d="{d}" transform="matrix(1 0 0 1 640 320)" fill="none" stroke="#B0B0B0" stroke-width="1.5"/>')
+for i in range(7):
+ x=240+8*(i-3)
+ d='M'+'L'.join(f'{x+4*math.cos(j*math.pi/8):.3f},{205+4*math.sin(j*math.pi/8):.3f}' for j in range(16))+'z'
+ out.append(path(f'scalesplus_node_{222+i}',d,'#000000'))
+# Dim / half-dim symbols rendered as native vector outlines.
+ring='M'+'L'.join(f'{4*math.cos(j*math.pi/8):.3f},{4*math.sin(j*math.pi/8):.3f}' for j in range(16))+'z'
+for i,d in [(229,ring),(230,'M-5,5L5,-5')]:
+ out.append(f'<path id="scalesplus_node_{i}" d="{d}" transform="matrix(1 0 0 1 640 320)" fill="none" stroke="#F2F2F2" stroke-width="1.5"/>')
 for i in range(4):out.append(text(f'scalesplus_text_{i}',30+120*i,43,'-',23,'#F2F2F2'))
 for i in range(4):out.append(text(f'scalesplus_text_{4+i}',40+120*i,18,'-',13,'#D0D0D0'))
-for i,c in enumerate(['#404040','#D2D2D2','#FFFFFF','#72A9D6']):out.append(path(f'scalesplus_palette_{i}','M630,310L631,310L631,311L630,311z',c))
-for i,c in enumerate(['#101010','#B0B0B0'],4):
+out.append(text('scalesplus_text_8',0,0,'-',23,'#F2F2F2'))
+out.append(text('scalesplus_text_9',396,210,'-',16,'#909090'))
+for i,c in enumerate(['#404040','#909090','#C0C0C0','#72A9D6']):out.append(path(f'scalesplus_palette_{i}','M630,310L631,310L631,311L630,311z',c))
+for i,c in enumerate(['#101010','#B0B0B0','#B8B8B8','#505050'],4):
  out.append(f'<path id="scalesplus_palette_{i}" d="M630,310 L631,310 L631,311 L630,311 Z" fill="{c}" stroke="{c}" stroke-width="1.5"/>')
 out.append('</g>');(root/'panel.svg.fragment').write_text('\n'.join(out)+'\n')

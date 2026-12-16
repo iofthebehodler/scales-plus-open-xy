@@ -9,4 +9,10 @@ template<class F>void hide(F& f,u32 n){place(f,n,640*1024,320*1024,1024,0,keep);
 inline void copy(char* o,u32 n,const char* s){u32 i=0;for(;i+1<n&&s[i];++i)o[i]=s[i];for(;i<n;++i)o[i]=0;}
 template<class F>void text(F& f,u32 n,i32 x,i32 y,i32 s,const char* v){f.texts[n].x=x;f.texts[n].y=y;f.texts[n].scale=s;copy(f.texts[n].chars,24,v);}
 template<class F>void header(F& f,u32 n,const char* v){copy(f.header[n],8,v);}
+inline bool placement(i32 x,i32 y,i32 scale){return x>=-64*unit&&x<=640*unit&&y>=-64*unit&&y<=320*unit&&scale>0&&scale<=2*unit;}
+template<class F>bool valid(const F& f){
+ for(u32 i=0;i<F::node_count;++i){const Node& n=f.nodes[i];if(!placement(n.x,n.y,n.scale)||n.shade>=F::palette_count||n.paint>fill_and_stroke)return false;}
+ for(u32 i=0;i<F::text_count;++i){const Text& t=f.texts[i];if(!placement(t.x,t.y,t.scale)||!std::memchr(t.chars,0,sizeof(t.chars)))return false;}
+ return true;
+}
 }}

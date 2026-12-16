@@ -1,11 +1,20 @@
-# SCALES+ v5
+# SCALES+ v7 
 
-- OP-1 Field v44 parity port: dedicated SCALE and CHORD modes, WHITE/MUTE fitting, six chord qualities and context-sensitive voicings.
-- Live chord updates, silent physical-key fingering, exact-note feedback and out-of-range indicators.
-- Rounded keyboard with native XY menu styling; arpeggiator removed.
-- Independent machine ID `scalesplus`; original Scales remains available.
-- Requires SDK 1.46+ and OP-XY OS 1.2.1. v4 settings are not migrated.
+- FIND displays NAME instead of PLAY for a recognized chord, returning to PLAY / FIND when no chord matches.
+- A neutral grey ROOT or INV 1–INV 6 readout appears below the keyboard, centered on menu column 4; centered ambiguity dots are unchanged.
+- The inversion is computed from the lowest held pitch relative to the selected chord interpretation, using chord-degree order, not pitch-class order.
+- No musical engine, input handling, settings format or palette changes. The new display has one additional text slot.
+- Host tests against mock and pinned SDK 1.46 headers pass, including 2,316 matched chord/bass readouts. The maintainer reports a successful local build; independent verification remains separate.
 
-Desktop smoke tests passed; native combined firmware compiled and was reported working on hardware. Unmodified upstream SDK validation is still required for catalog inclusion. Source only; no firmware or private CHORDI code included.
+# SCALES+ v6 
 
-Based on MartinfraDD/scales, MIT license.
+Aligns SCALES+ with OP-1 Field SCALES v58 while retaining the OP-XY machine identity, layout, neutral menu and SDK 1.46 target.
+
+- PLAY order SCALE → TONES → CHORD → FIND.
+- HDIM for 7TH only, with existing DIM fully diminished seventh unchanged.
+- TONES: ascending chord pitches, one per physical white key. Shared CHORD/QUALITY; manual ROOT follows the most recently triggered chord.
+- FIND: exact chromatic chord recognition, inversions, conventional case-sensitive notation, degree/slashed-degree vector symbols and centered ambiguity dots.
+- v58 key palette; existing blue and neutral OP-XY menu retained.
+- v5 project-state migration, new settings persisted independently per track.
+
+Host regressions and real pinned SDK header checks pass. v6 was superseded by v7. No claim of Brain-track support beyond the existing SDK behavior.

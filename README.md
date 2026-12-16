@@ -1,67 +1,57 @@
-# SCALES+ for Open-XY — v5
+# SCALES+ for Open-XY — v7
 
-Hardware-tested parity port of OP-1 Field Scales v44, based on Scales Plus v4. Independent machine ID `scalesplus`; the original Scales can coexist. Requires Open-XY SDK 1.46 or newer with encoderTurns and noteSource support, targeting OP-XY OS 1.2.1.
+Four-mode note player based on OP-1 Field SCALES v58 and the hardware-tested SCALES+ v5. Independent machine ID `scalesplus`; the original Scales can coexist. Requires Open-XY SDK 1.46 or a compatible newer SDK with encoderTurns and noteSource support, targeting OP-XY OS 1.2.1. Distributed as source; no stock or patched firmware is included.
 
-| Encoder | SCALE | CHORD |
-|---|---|---|
-| 1 | KEY | CHORD |
-| 2 | SCALE | QUALITY |
-| 3 | FIT | VOICE |
-| 4 | PLAY | PLAY |
+## Four modes
 
-WHITE is default, MUTE preserves native pitch and rejects out-of-scale notes. CHORD uses the pressed pitch as the root. The shared v44 scale_engine.h provides all 12 scales, 9 chord types, 6 qualities and 15 context-sensitive voicing candidates. The rounded edge-to-edge keyboard and palette use v44 geometry and colors; the menu retains neutral native XY typography. Three dots per side maximum indicate distinct sounding out-of-range pitches, blue first if a root is present. The old arp page is removed.
+| Encoder | SCALE | TONES | CHORD | FIND |
+|---|---|---|---|---|
+| 1 | KEY | CHORD | CHORD | CHORD (readout) |
+| 2 | SCALE | QUALITY | QUALITY | QUALITY (readout) |
+| 3 | FIT | ROOT | VOICE | ROOT (alternate matches) |
+| 4 | PLAY | PLAY | PLAY | PLAY / NAME (chord symbol) |
 
-Settings persist per track/project through the SDK projectState interface. Old v4 project state is not migrated; v5 starts with its defaults. Relative encoder events edit the context-specific settings rather than stock parameter buckets. Live chord edits request Replace updates on held roots. Silent supplementary fingering is restricted to keyboard-source events. Unlike OP-1F, the SDK identifies releases by pitch alone, so simultaneous same-pitch inputs from different sources cannot be independently tracked by this player. Overlapping chord releases use the prior XY resound approach. Visual feedback uses planned notes, not measured audio. Hardware testing of the combined OS 1.2.1 build with CHORDI v26 was reported successful. Exact behavior with other firmware combinations is not guaranteed.
+- **SCALE:** 12 scales, WHITE key remapping and chromatic MUTE fitting.
+- **TONES:** individual chord tones assigned to successive white keys in ascending pitch order; shared CHORD/QUALITY with CHORD, independent manual ROOT that follows the most recently triggered chord.
+- **CHORD:** nine chord types through 13ths, 15 context-sensitive voicing candidates, live chord regeneration and silent supplementary fingering. HDIM is available with 7TH only.
+- **FIND:** chromatic pass-through and exact held-pitch-class chord recognition, including inversions, conventional chord symbols under the NAME label, a subdued inversion readout beneath the fourth column, and centered dots for alternative interpretations (encoder 3 selects). No additional notes generated.
 
-The v5 renderer uses eight dynamic menu texts and 192 static note-label vector nodes, preserving contrast without using unsupported player glyph-atlas resources.
+The musical engine is shared verbatim with Field v58. Keyboard colors follow v58, while the existing neutral OP-XY menu typography and key geometry are retained. Diminished and half-diminished symbols use small vector shapes rather than assuming Unicode stock-font support. Long chord names are scaled to fit their menu column.
 
-## Screenshots and manual
+Projects saved with v5's eight-byte settings format are migrated; v6 and v7 share the same nine-byte settings format with the new modes, ROOT and HDIM support. Older v5 cannot restore v7 settings; retain your known-good firmware and project backup.
 
-**[Read the complete user manual](MANUAL.md)** · [Download v5 source release](https://github.com/iofthebehodler/scales-plus-open-xy/releases/tag/v5)
+The SDK identifies releases by MIDI pitch alone, so simultaneous same-pitch inputs from different sources cannot be tracked separately. Overlapping releases use the prior v5 resound policy. Visual state represents planned notes, not measured audio. Brain-track encoder handling depends on the SDK and is not fixed or verified by this port.
+
+## Testing and building
+
+**[User manual](MANUAL.md)** · [Build instructions](BUILD.md) · [Release notes](RELEASE_NOTES.md) · [Releases](https://github.com/iofthebehodler/scales-plus-open-xy/releases)
+
+```sh
+for t in tests/*.cpp; do
+  g++ -std=c++11 -O2 -Wall -Wextra -Werror -Ihost_mock "$t" -o "/tmp/scales_xy_v7_test" &&
+  /tmp/scales_xy_v7_test || exit 1
+done
+```
+
+Desktop tests passed using the mock SDK and the real C++ headers from the v5-pinned SDK 1.46 commit 57fb873802beae38ff824ac4916f191b50299b62 (with UBSan). Coverage includes all 24,576 FIND mask/bass cases, 516 canonical chord labels, 2,316 matched chord/bass inversion readouts, 929,280 TONES mappings, 96,384 voicing cases, and live mode, note ownership, migration and display behavior. Player state: 1,842 bytes of the SDK's 2,048-byte budget. The maintainer reports success after building v7 with the local SDK 1.46 setup. Public pinned-SDK CI and independent hardware verification are separate checks.
+
+## Graphics
+
+The v5 source-rendered previews below are retained as historical references, not photographs or verified v7 screenshots.
 
 | SCALE — WHITE | SCALE — MUTE |
 |---|---|
-| ![WHITE mode](docs/images/scale-white.svg) | ![MUTE mode](docs/images/scale-mute.svg) |
+| ![v5 WHITE](docs/images/scale-white.svg) | ![v5 MUTE](docs/images/scale-mute.svg) |
 
-**CHORD — extended voicing**
+![v5 CHORD](docs/images/chord.svg)
 
-![CHORD mode](docs/images/chord.svg)
-
-*Source-rendered interface previews from v5 artwork and display rules, not hardware photographs; menu typography may differ on device.*
-
-## Chord controls
-
-CHORD offers 3RD, TRIAD, 7TH, 6TH, MAJ7, 9TH, ADD9, 11TH and 13TH. QUALITY offers MAJ, MIN, DIM, AUG, SUS2 and SUS4. VOICE offers ROOT, INV1–INV3, OPEN, OPEN1, OPEN2, LOW, BASS, BASS1, BASS2, WIDE, DBL, DROP2 and DROP3, skipping duplicate or unavailable arrangements. In CHORD mode the root is the played pitch, independently of the scale setting. Adjust chord parameters while holding a trigger to hear the new chord. Press an already sounding chord tone on the physical keyboard for silent fingering feedback.
-
-## Build
-
-From an Open-XY SDK checkout supporting 1.46 or later:
-
-```sh
-python3 sdk.py test --machine /path/to/scales_xy_v5
-python3 sdk.py build --machine /path/to/scales_xy_v5 --stock-os /path/to/os.ldr --out /path/to/output
-```
-
-Keep the known-good firmware and a stock OS backup. Test in isolation before adding to a combined firmware. `python3 artwork.py` regenerates the panel from the included v44 polygon geometry.
-
-### Combined firmware compatibility
-
-The local SCALES+ v5 palette-fix build was successfully tested on hardware with CHORDI v27 and the previously selected community collection on OP-XY OS 1.2.1, using the locally merged SDK 1.46 and expanded memory. CHORDI v27 changes its own Shift-menu voicing labels; it does not change SCALES+ source or its voicing menu. Reuse the known-good collection and machine layout, and ensure the SDK supports CHORDI's declared extended player text budget. Expanded memory is experimental and reduces the stock application heap; successful device testing does not establish stability under every workload.
-
-## Desktop smoke tests
-
-```sh
-g++ -std=c++11 -O2 -Ihost_mock tests/scales.cpp -o /tmp/scales_xy_test
-/tmp/scales_xy_test
-```
-
-Minimal mock SDK only. Native compilation and hardware testing succeeded using a locally merged SDK 1.46; the unmodified upstream SDK CI is a separate check. No firmware is included.
+`python3 artwork.py` regenerates the v7 panel from the included key geometry. The v7 source adds TONES and FIND; v5 illustrations show the earlier display only.
 
 ## Credits
 
 Original player: https://github.com/MartinfraDD/scales/tree/47986121f401f7c95722626f5eae591918002d92
 
-OP-1 Field v44: https://github.com/iofthebehodler/scales-open-field
+OP-1 Field SCALES v58: https://github.com/iofthebehodler/scales-open-field
 
 SDK: https://github.com/etcetc000/open-xy
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
   "kind": "player",
-  "description": "Scale quantizer and chord voicing tutor; OP-1 Field v44 parity port.",
+  "description": "Four-mode note player: scale quantization, chord-tone mapping, chord generation and live chord recognition with names and inversions.",
   "sdk": "1.46"
 }

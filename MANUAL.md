@@ -1,28 +1,28 @@
-# SCALES+ — User manual (v5)
+# SCALES+ — User manual (v7)
 
-SCALES+ is a note player for Teenage Engineering OP-XY, derived from MartinfraDD's original Scales and the OP-1 Field v44 port. Select **SCALES PLUS** in the player menu on an instrument track. It transforms notes before they reach the instrument; it is not a synth or effect.
+SCALES+ is a note player for Teenage Engineering OP-XY, derived from MartinfraDD's original Scales and the OP-1 Field v58 port. Select **SCALES PLUS** in the player menu on an instrument track. It transforms notes before they reach the instrument; it is not a synth or effect.
 
 ## Quick start
 
-Turn encoder 4 to choose SCALE or CHORD. A fresh instance starts in SCALE, C major, WHITE; the retained chord defaults are TRIAD, MAJ, ROOT. Turn the encoders to change the displayed settings; there is no second page or arpeggiator.
+Turn encoder 4 to choose SCALE → TONES → CHORD → FIND. A fresh instance starts in SCALE, C major, WHITE; the retained chord defaults are TRIAD, MAJ, ROOT. Turn the encoders to change the displayed settings; there is no second page or arpeggiator.
 
-| Encoder | SCALE | CHORD |
-|---|---|---|
-| 1 | KEY | CHORD |
-| 2 | SCALE | QUALITY |
-| 3 | FIT | VOICE |
-| 4 | PLAY | PLAY |
+| Encoder | SCALE | TONES | CHORD | FIND |
+|---|---|---|---|---|
+| 1 | KEY | CHORD | CHORD | CHORD (readout) |
+| 2 | SCALE | QUALITY | QUALITY | QUALITY (readout) |
+| 3 | FIT | ROOT | VOICE | ROOT (alternate matches) |
+| 4 | PLAY | PLAY | PLAY | PLAY / NAME (chord symbol) |
 
 ### SCALE mode
 
-![WHITE mode preview](docs/images/scale-white.svg)
+![v5 WHITE mode illustration](docs/images/scale-white.svg)
 
 KEY sets the tonic (C, Db, D, Eb, E, F, Gb, G, Ab, A, Bb, B). SCALE sets the interval pattern. FIT determines how input notes are mapped.
 
 - **WHITE** (default): maps successive physical white keys to successive scale degrees, anchored at physical C. Black keys are silent. Five- and six-note scales wrap after their own number of degrees rather than seven; follow the on-screen labels.
 - **MUTE**: keeps input pitches unchanged and silences notes outside the chosen scale.
 
-![MUTE mode preview](docs/images/scale-mute.svg)
+![v5 MUTE mode illustration](docs/images/scale-mute.svg)
 
 | Display | Scale | Semitone offsets |
 |---|---|---|
@@ -41,11 +41,15 @@ KEY sets the tonic (C, Db, D, Eb, E, F, Gb, G, Ab, A, Bb, B). SCALE sets the int
 
 Try D MIN with WHITE: starting at physical C, the white keys play D, E, F, G, A, Bb, C, then D. Switch to MUTE to play those pitches in their ordinary physical positions.
 
+### TONES mode
+
+Select a chord type and quality with encoders 1 and 2, then set its ROOT with encoder 3. Each physical white key plays one pitch from the chord's distinct pitch classes, ascending from the root across repeated octaves. Black keys are silent. ROOT also follows the last triggered CHORD root, except silent practice fingers. CHORD and QUALITY are shared with CHORD, while CHORD voicing remains stored separately. TONES ignores VOICE and retains a held note's original mapped pitch until release.
+
 ### CHORD mode
 
-![CHORD mode preview](docs/images/chord.svg)
+![v5 CHORD mode illustration](docs/images/chord.svg)
 
-Every input pitch can be a chord root, independent of the SCALE settings. Hold a trigger while turning CHORD, QUALITY or VOICE to regenerate its chord using its original pitch and velocity. Changing PLAY selects the other operating mode; the two sets of settings are retained separately.
+Every input pitch can be a chord root, independent of the SCALE settings. Hold a trigger while turning CHORD, QUALITY or VOICE to regenerate its chord using its original pitch and velocity. Changing PLAY selects another mode; CHORD and QUALITY are shared with TONES.
 
 | CHORD | Structure | Base tones |
 |---|---|---:|
@@ -66,11 +70,12 @@ QUALITY changes the third and fifth when present:
 | MAJ | 4 | 7 |
 | MIN | 3 | 7 |
 | DIM | 3 | 6 |
+| HDIM (7TH only) | 3 | 6 |
 | AUG | 4 | 8 |
 | SUS2 | 2 | 7 |
 | SUS4 | 5 | 7 |
 
-Intervals are in semitones. Named extensions use fixed intervals: sixth 9, major seventh 11, minor seventh 10, ninth 14, eleventh 17, thirteenth 21. The ordinary DIM 7TH uses a diminished seventh (9 semitones). C MAJ 13TH produces C–E–G–Bb–D–F–A before voicing.
+Intervals are in semitones. Named extensions use fixed intervals: sixth 9, major seventh 11, minor seventh 10, ninth 14, eleventh 17, thirteenth 21. The ordinary DIM 7TH uses a diminished seventh (9 semitones); HDIM uses a minor seventh (10 semitones). Leaving 7TH with HDIM selected changes QUALITY to DIM. C MAJ 13TH produces C–E–G–Bb–D–F–A before voicing.
 
 ### VOICE
 
@@ -91,29 +96,40 @@ The menu skips unavailable and duplicate arrangements. If a chord or quality cha
 
 Hold a chord trigger, then press a physical key matching an already sounding pitch. The additional key highlights blue without retriggering or adding a note. Release it normally. A supplementary key remains silent until released, including when the original trigger is released. This behavior is restricted to physical keyboard-source events; incoming MIDI and pattern notes are not treated as practice fingers.
 
+## FIND mode
+
+Play any combination of chromatic keys, including black keys. All played pitches pass through unchanged. When at least three distinct held pitch classes match a known chord, CHORD, QUALITY and ROOT become informational readouts and PLAY temporarily becomes NAME and displays its conventional symbol (e.g. Am7, DbM7, B°7, Bø7). When no chord matches, PLAY reads FIND and the other values show dashes.
+
+FIND recognizes inversions, so the highlighted blue harmonic root need not be the lowest held pitch. The centered readout below column 4 displays ROOT or INV 1–INV 6 according to which harmonic chord tone is the lowest sounding pitch. Extended-chord numbers follow harmonic degree order (root, third or suspension, fifth, seventh or sixth, then extensions); a doubled pitch class uses the earliest matching degree. The readout is hidden when no chord is recognized or when leaving FIND. If more than one root interpretation is valid, the centered dots show the alternatives; turn encoder 3 to select one. The lowest held pitch is preferred as root when valid. The selected interpretation resets when the pitch-class set or bass pitch class changes. FIND does not change CHORD/TONES settings and is not restricted by their ROOT, CHORD or QUALITY settings. For example C–E–G–A may be recognized as C6 or Am7; selecting Am7 with C as the lowest note displays INV 1. A C major seventh chord with B as the lowest note displays INV 3. For chords with upper extensions, slash-chord notation is also common; the numbered readout indicates the harmonic degree used as bass.
+
 ## Reading the keyboard
 
-The diagram follows the physical two-octave F-to-E keyboard. In SCALE mode labels show mapped pitches; in CHORD mode they show native pitches.
+The diagram follows the physical two-octave F-to-E keyboard. In SCALE and TONES labels show mapped pitches; in CHORD and FIND they show native pitches.
 
-| Color | SCALE | CHORD |
+| Color | SCALE / TONES | CHORD / FIND |
 |---|---|---|
-| Light blue | Sounding mapped pitch | Held physical key or sounding root pitch class |
-| White | Available tonic | Other sounding chord tone |
-| Light grey | Other available note | — |
+| Light blue | Sounding mapped pitch | CHORD trigger/finger and sounding root; FIND recognized root |
+| Light grey (#C0C0C0) | Available tonic/root | Selected interpretation dot |
+| Medium grey (#909090) | Other mapped note | — |
+| Pale grey (#B8B8B8) | — | Other sounding chord/held notes |
 | Dark grey | Muted/unavailable key | Inactive key |
 
-Highlights refer to exact pitches, except root coloring uses the pitch class of an actual sounding chord tone. In CHORD mode up to three dots on each side show distinct sounding pitches outside the displayed range: left below, right above. A blue first dot indicates a root pitch class on that side; other dots are white. More than three pitches on one side are capped at three dots. The screen reflects the player's planned note state, not measured audio.
+CHORD out-of-range dots appear on the left/right below the keyboard (three per side maximum). FIND uses a separate centered ambiguity dot group. The screen reflects planned note state, not measured audio.
 
-The illustrations are source-rendered examples using the v5 artwork and display rules, not photographs or native device captures. Menu typography may differ from the hardware.
+Illustrations are historical v5 source-rendered examples, not actual v7 screenshots.
 
 ## Saving and compatibility
 
-Settings are stored per track/project through the Open-XY project state interface. Save your project to retain them. The v4 state format is not migrated; v5 starts with defaults when old state is encountered. The original Scales and SCALES+ can coexist under separate machine IDs. The SDK identifies releases by pitch alone, so simultaneous same-pitch notes from different sources cannot be independently tracked. Overlapping chord releases may cause remaining roots to be retriggered.
+Settings persist per track/project, with migration from v5's format. v6 and v7 use the same project-state format and save all four modes, ROOT and HDIM. v5 cannot read new v7 settings; keep a backup. Existing SDK release-by-pitch and overlapping-note limitations remain. Brain-track encoder behavior is SDK-dependent.
 
-## Installation
-
-Requires OP-XY OS 1.2.1 and Open-XY SDK 1.46 or later. SCALES+ is source code, not a standalone firmware. Use the [Open-XY build instructions](https://github.com/etcetc000/open-xy/blob/main/docs/build.md) and [v5 release](https://github.com/iofthebehodler/scales-plus-open-xy/releases/tag/v5). Back up projects and keep a known-good firmware and its matching content files. When rebuilding an existing collection retain its machine selection and layout. The [catalog submission](https://github.com/etcetc000/open-xy/pull/811) is subject to maintainer approval.
+See [BUILD.md](BUILD.md) for the native compilation and combined-firmware workflow. Build the player using a compatible Open-XY SDK and retain a known-good firmware backup.
 
 ## Credits
 
-Original player: [MartinfraDD/scales](https://github.com/MartinfraDD/scales). Enhanced engine and visual design: [OP-1 Field Scales v44](https://github.com/iofthebehodler/scales-open-field). SDK: [Open-XY](https://github.com/etcetc000/open-xy). [MIT license](LICENSE).
+Original Scales: https://github.com/MartinfraDD/scales
+
+OP-1 Field SCALES v58: https://github.com/iofthebehodler/scales-open-field
+
+Open-XY SDK: https://github.com/etcetc000/open-xy
+
+MIT license.
