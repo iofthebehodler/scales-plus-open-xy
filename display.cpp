@@ -49,7 +49,7 @@ void display(DisplayState&,const State& state,const Controls& c,const opxy::draw
   quantized?scales[s.scale].shortname:find?(match?qualitynames[m.quality]:"-"):qualitynames[s.quality],
   quantized?fitnames[s.fit]:chord?voicenames[s.voice]:find?(match?flat_names[m.root]:"-"):flat_names[s.tones_root],
   play_names[mode]};
- for(u32 i=0;i<4;++i){caption(frame,i,60+120*i,43,values[i],12);caption(frame,4+i,60+120*i,18,labels[i],7);header(frame,i,"");}
+ for(u32 i=0;i<4;++i){unsigned j=menu_slot(mode,i);caption(frame,i,60+120*i,43,values[j],12);caption(frame,4+i,60+120*i,18,labels[j],7);header(frame,i,"");}
  char symbol[16]={};if(match)chord_symbol(m,symbol);
  chord_caption(frame,match?symbol:values[3]);
  // Baseline 210, aligned to the fourth menu column; blank in every other state.

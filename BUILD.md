@@ -1,6 +1,6 @@
-# SCALES+ v7 — build and test
+# SCALES+ v8 — build and test
 
-SCALES+ is distributed as a source machine, not a standalone firmware image. It targets OP-XY OS 1.2.1 and Open-XY SDK 1.46 or a compatible newer version. The CI workflow pins SDK commit `57fb873802beae38ff824ac4916f191b50299b62`. Preserve a stock OS backup and your previous working firmware.
+SCALES+ is distributed as a source machine, not a standalone firmware image. It targets OP-XY OS 1.2.1 and Open-XY SDK 1.46 or a compatible newer version. The CI workflow pins SDK commit `57fb873802beae38ff824ac4916f191b50299b62`. The maintainer reports v8 working on OP-XY. Preserve a stock OS backup and your previous working firmware.
 
 ## Test and compile
 
@@ -37,7 +37,7 @@ After a successful native rebuild and collection verification, install using the
 python3 sdk.py device push /path/to/output/candidate
 ```
 
-Test SCALE, TONES, CHORD and FIND, HDIM, root tracking, FIND inversion and ambiguity readouts, NAME/PLAY switching, project save/reload and held-note releases across modes. Brain-track encoder routing remains SDK-dependent and is not claimed fixed.
+Test SCALE, TONES, CHORD and FIND, HDIM, root tracking, FIND inversion and ambiguity readouts, NAME/PLAY switching, project save/reload and held-note releases across modes. Verify encoder 1 selects ROOT in TONES, VOICE in CHORD and alternate chord interpretations in FIND. Encoder 3 selects CHORD in TONES and CHORD and is a readout only in FIND. SCALE remains unchanged. Brain-track encoder routing remains SDK-dependent and is not claimed fixed.
 
 ## Desktop regressions
 

@@ -1,6 +1,6 @@
-# SCALES+ — User manual (v7)
+# SCALES+ — User manual (v8)
 
-SCALES+ is a note player for Teenage Engineering OP-XY, derived from MartinfraDD's original Scales and the OP-1 Field v58 port. Select **SCALES PLUS** in the player menu on an instrument track. It transforms notes before they reach the instrument; it is not a synth or effect.
+SCALES+ is a note player for Teenage Engineering OP-XY, derived from MartinfraDD's original Scales and the OP-1 Field v60 port. Select **SCALES PLUS** in the player menu on an instrument track. It transforms notes before they reach the instrument; it is not a synth or effect.
 
 ## Quick start
 
@@ -8,9 +8,9 @@ Turn encoder 4 to choose SCALE → TONES → CHORD → FIND. A fresh instance st
 
 | Encoder | SCALE | TONES | CHORD | FIND |
 |---|---|---|---|---|
-| 1 | KEY | CHORD | CHORD | CHORD (readout) |
+| 1 | KEY | ROOT | VOICE | ROOT (alternate matches) |
 | 2 | SCALE | QUALITY | QUALITY | QUALITY (readout) |
-| 3 | FIT | ROOT | VOICE | ROOT (alternate matches) |
+| 3 | FIT | CHORD | CHORD | CHORD (readout) |
 | 4 | PLAY | PLAY | PLAY | PLAY / NAME (chord symbol) |
 
 ### SCALE mode
@@ -43,13 +43,13 @@ Try D MIN with WHITE: starting at physical C, the white keys play D, E, F, G, A,
 
 ### TONES mode
 
-Select a chord type and quality with encoders 1 and 2, then set its ROOT with encoder 3. Each physical white key plays one pitch from the chord's distinct pitch classes, ascending from the root across repeated octaves. Black keys are silent. ROOT also follows the last triggered CHORD root, except silent practice fingers. CHORD and QUALITY are shared with CHORD, while CHORD voicing remains stored separately. TONES ignores VOICE and retains a held note's original mapped pitch until release.
+Select a chord type and quality with encoders 3 and 2, then set its ROOT with encoder 1. Each physical white key plays one pitch from the chord's distinct pitch classes, ascending from the root across repeated octaves. Black keys are silent. ROOT also follows the last triggered CHORD root, except silent practice fingers. CHORD and QUALITY are shared with CHORD, while CHORD voicing remains stored separately. TONES ignores VOICE and retains a held note's original mapped pitch until release.
 
 ### CHORD mode
 
 ![v5 CHORD mode illustration](docs/images/chord.svg)
 
-Every input pitch can be a chord root, independent of the SCALE settings. Hold a trigger while turning CHORD, QUALITY or VOICE to regenerate its chord using its original pitch and velocity. Changing PLAY selects another mode; CHORD and QUALITY are shared with TONES.
+Every input pitch can be a chord root, independent of the SCALE settings. Encoder 1 selects VOICE, encoder 2 selects QUALITY and encoder 3 selects CHORD. Hold a trigger while turning CHORD, QUALITY or VOICE to regenerate its chord using its original pitch and velocity. Changing PLAY selects another mode; CHORD and QUALITY are shared with TONES.
 
 | CHORD | Structure | Base tones |
 |---|---|---:|
@@ -100,7 +100,7 @@ Hold a chord trigger, then press a physical key matching an already sounding pit
 
 Play any combination of chromatic keys, including black keys. All played pitches pass through unchanged. When at least three distinct held pitch classes match a known chord, CHORD, QUALITY and ROOT become informational readouts and PLAY temporarily becomes NAME and displays its conventional symbol (e.g. Am7, DbM7, B°7, Bø7). When no chord matches, PLAY reads FIND and the other values show dashes.
 
-FIND recognizes inversions, so the highlighted blue harmonic root need not be the lowest held pitch. The centered readout below column 4 displays ROOT or INV 1–INV 6 according to which harmonic chord tone is the lowest sounding pitch. Extended-chord numbers follow harmonic degree order (root, third or suspension, fifth, seventh or sixth, then extensions); a doubled pitch class uses the earliest matching degree. The readout is hidden when no chord is recognized or when leaving FIND. If more than one root interpretation is valid, the centered dots show the alternatives; turn encoder 3 to select one. The lowest held pitch is preferred as root when valid. The selected interpretation resets when the pitch-class set or bass pitch class changes. FIND does not change CHORD/TONES settings and is not restricted by their ROOT, CHORD or QUALITY settings. For example C–E–G–A may be recognized as C6 or Am7; selecting Am7 with C as the lowest note displays INV 1. A C major seventh chord with B as the lowest note displays INV 3. For chords with upper extensions, slash-chord notation is also common; the numbered readout indicates the harmonic degree used as bass.
+FIND recognizes inversions, so the highlighted blue harmonic root need not be the lowest held pitch. The centered readout below column 4 displays ROOT or INV 1–INV 6 according to which harmonic chord tone is the lowest sounding pitch. Extended-chord numbers follow harmonic degree order (root, third or suspension, fifth, seventh or sixth, then extensions); a doubled pitch class uses the earliest matching degree. The readout is hidden when no chord is recognized or when leaving FIND. If more than one root interpretation is valid, the centered dots show the alternatives; turn encoder 1 to select one (encoders 2 and 3 are readouts only). The lowest held pitch is preferred as root when valid. The selected interpretation resets when the pitch-class set or bass pitch class changes. FIND does not change CHORD/TONES settings and is not restricted by their ROOT, CHORD or QUALITY settings. For example C–E–G–A may be recognized as C6 or Am7; selecting Am7 with C as the lowest note displays INV 1. A C major seventh chord with B as the lowest note displays INV 3. For chords with upper extensions, slash-chord notation is also common; the numbered readout indicates the harmonic degree used as bass.
 
 ## Reading the keyboard
 
@@ -116,11 +116,11 @@ The diagram follows the physical two-octave F-to-E keyboard. In SCALE and TONES 
 
 CHORD out-of-range dots appear on the left/right below the keyboard (three per side maximum). FIND uses a separate centered ambiguity dot group. The screen reflects planned note state, not measured audio.
 
-Illustrations are historical v5 source-rendered examples, not actual v7 screenshots.
+Illustrations are historical v5 source-rendered examples, not actual v8 screenshots.
 
 ## Saving and compatibility
 
-Settings persist per track/project, with migration from v5's format. v6 and v7 use the same project-state format and save all four modes, ROOT and HDIM. v5 cannot read new v7 settings; keep a backup. Existing SDK release-by-pitch and overlapping-note limitations remain. Brain-track encoder behavior is SDK-dependent.
+Settings persist per track/project, with migration from v5's format. v6, v7 and v8 use the same project-state format and save all four modes, ROOT and HDIM. v5 cannot read the newer settings format; keep a backup. Existing SDK release-by-pitch and overlapping-note limitations remain. Brain-track encoder behavior is SDK-dependent.
 
 See [BUILD.md](BUILD.md) for the native compilation and combined-firmware workflow. Build the player using a compatible Open-XY SDK and retain a known-good firmware backup.
 
@@ -128,7 +128,7 @@ See [BUILD.md](BUILD.md) for the native compilation and combined-firmware workfl
 
 Original Scales: https://github.com/MartinfraDD/scales
 
-OP-1 Field SCALES v58: https://github.com/iofthebehodler/scales-open-field
+OP-1 Field SCALES v60: https://github.com/iofthebehodler/scales-open-field
 
 Open-XY SDK: https://github.com/etcetc000/open-xy
 

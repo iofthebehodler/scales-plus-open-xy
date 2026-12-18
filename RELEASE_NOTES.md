@@ -1,3 +1,14 @@
+# SCALES+ v8
+
+Aligns the menu and physical encoders with OP-1 Field SCALES v60.
+
+- TONES: ROOT / QUALITY / CHORD / PLAY.
+- CHORD: VOICE / QUALITY / CHORD / PLAY.
+- FIND: ROOT / QUALITY / CHORD / PLAY or NAME. Encoder 1 selects alternate interpretations; 2 and 3 are readouts only.
+- SCALE and all musical behavior, keyboard colors, neutral menu typography, inversion indicators and saved settings are unchanged.
+- No changes to the SDK resources, machine identity or state layout.
+- Both desktop regression suites pass with warnings-as-errors and UBSan. The maintainer reports successful compilation, installation and operation on OP-XY; independent verification remains separate.
+
 # SCALES+ v7 
 
 - FIND displays NAME instead of PLAY for a recognized chord, returning to PLAY / FIND when no chord matches.

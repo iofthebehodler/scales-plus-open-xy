@@ -21,6 +21,8 @@ struct State {
 };
 static_assert(sizeof(State)<=opxy::player::state_bytes,"player state budget");
 static Settings settings(const State& st,const Controls&){return st.initialized?st.config:Settings{0,0,1,2,1,0,SCALE_MODE,0};}
+// Shared by input and display: only harmonic pages swap encoders 1 and 3.
+static unsigned menu_slot(unsigned mode,unsigned i){return mode!=SCALE_MODE&&(i==0||i==2)?2-i:i;}
 static int clamp(int x,int hi){return x<0?0:x>hi?hi:x;}
 static int mapped_pitch(const Settings& s,int note,int anchor){
  if(note<0||note>127)return -1;
@@ -35,7 +37,7 @@ static u32 tones(const Settings& s,int note,int anchor,u8* pitch){
 static void plan_for(const Root& r,Plan& p){p.count=r.count;for(u32 j=0;j<r.count;++j)p.tones[j]=Tone{r.pitch[j],r.velocity,0};}
 u32 turns_only(const State&,const Controls&){return 15;}
 // Exact pitch-class recognition from FIND-owned held notes only. Bass first,
-// then alternative roots in the same order as OP-1 Field v58.
+// then alternative roots in the same order as OP-1 Field v60.
 static void refresh_find(State& st,unsigned mode,int delta){
  if(mode!=FIND_MODE){st.find_mask=0;st.find_bass=12;st.find_count=st.find_selected=0;return;}
  unsigned mask=0,bass=12;
@@ -51,18 +53,19 @@ static void refresh_find(State& st,unsigned mode,int delta){
 }
 static void sync(State& st,const Controls& c){
  Settings old=settings(st,c),s=old;
+ const int turn0=c.turned[menu_slot(old.play,0)],turn2=c.turned[menu_slot(old.play,2)];
  if(old.play==CHORD_MODE||old.play==TONES_MODE){
-  s.chord=(u8)(1+clamp((int)s.chord-1+c.turned[0],8));
+  s.chord=(u8)(1+clamp((int)s.chord-1+turn0,8));
   s.quality=(u8)step_quality(s.chord,normalize_quality(s.chord,s.quality),c.turned[1]);
   s.voice=(u8)normalize_voice(s.chord,s.quality,s.voice);
-  if(old.play==CHORD_MODE)s.voice=(u8)step_voice(s.chord,s.quality,s.voice,c.turned[2]);
-  else s.tones_root=(u8)clamp((int)s.tones_root+c.turned[2],11);
+  if(old.play==CHORD_MODE)s.voice=(u8)step_voice(s.chord,s.quality,s.voice,turn2);
+  else s.tones_root=(u8)clamp((int)s.tones_root+turn2,11);
  }else if(old.play==SCALE_MODE){
-  s.key=(u8)clamp(s.key+c.turned[0],11);s.scale=(u8)clamp(s.scale+c.turned[1],11);s.fit=(u8)clamp(s.fit+c.turned[2],1);
+  s.key=(u8)clamp(s.key+turn0,11);s.scale=(u8)clamp(s.scale+c.turned[1],11);s.fit=(u8)clamp(s.fit+turn2,1);
  }
  s.play=(u8)clamp(s.play+c.turned[3],FIND_MODE);st.config=s;st.initialized=1;
- if(old.play!=s.play||(s.play==FIND_MODE&&c.turned[2]))
-  refresh_find(st,s.play,old.play==FIND_MODE&&s.play==FIND_MODE?c.turned[2]:0);
+ if(old.play!=s.play||(s.play==FIND_MODE&&turn2))
+  refresh_find(st,s.play,old.play==FIND_MODE&&s.play==FIND_MODE?turn2:0);
  // As in the Field version, only CHORD-page edits regenerate held chords.
  if(old.play==CHORD_MODE&&(old.chord!=s.chord||old.quality!=s.quality||old.voice!=s.voice))
   for(int n=0;n<128;++n){Root& r=st.roots[n];if(r.held&&r.mode==CHORD_MODE){Settings chord=s;chord.play=CHORD_MODE;r.count=(u8)tones(chord,n,0,r.pitch);r.dirty=1;}}
